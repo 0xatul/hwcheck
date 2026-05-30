@@ -1,0 +1,37 @@
+name: Build Windows executable
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build hwcheck.exe
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure Release build
+        run: cmake -S . -B build -A x64 -DCMKR_SKIP_GENERATION=ON
+
+      - name: Build hwcheck.exe
+        run: cmake --build build --config Release
+
+      - name: Collect seller-ready executable
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path artifact
+          Copy-Item build/Release/hwcheck.exe artifact/hwcheck.exe
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: hwcheck-windows-x64
+          path: artifact/hwcheck.exe
+          if-no-files-found: error

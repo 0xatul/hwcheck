@@ -1,0 +1,9 @@
+# Reference: https://build-cpp.github.io/cmkr/cmake-toml
+[project]
+name = "hwcheck"
+
+[target.hwcheck]
+type = "executable"
+sources = ["src/hwcheck/main.cpp"]
+compile-features = ["cxx_std_17"]
+link-libraries = ["iphlpapi", "user32"]

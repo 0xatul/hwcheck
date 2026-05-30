@@ -1,0 +1,9 @@
+# cmkr
+build*/
+cmake-build*/
+artifact*/
+CMakerLists.txt
+CMakeLists.txt.user
+
+# no vibes!
+AGENTS.md

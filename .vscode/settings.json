@@ -1,0 +1,6 @@
+{
+  "cmake.generator": "Ninja",
+  "cmake.configureSettings": {
+    "CMKR_SKIP_GENERATION": true
+  }
+}
