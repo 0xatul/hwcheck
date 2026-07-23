@@ -42,7 +42,6 @@ target_compile_features(hwcheck PRIVATE
 )
 
 target_link_libraries(hwcheck PRIVATE
-	iphlpapi
 	user32
 )
 
